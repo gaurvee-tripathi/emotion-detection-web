@@ -247,10 +247,18 @@ div.stButton > button[kind="primary"]:active { transform: translateY(0); }
 
 # ── Load pipeline ──────────────────────────────────────────────────────────────
 @st.cache_resource(show_spinner=False)
+
+#def load_pipeline():
+    #bow   = pickle.load(open("bow_vectorizer.pkl",  "rb"))
+    #tfidf = pickle.load(open("tfidf_transformer.pkl","rb"))
+    #model = pickle.load(open("emotion_model.pkl",    "rb"))
+    #return bow, tfidf, model
+    
 def load_pipeline():
-    bow   = pickle.load(open("bow_vectorizer.pkl",  "rb"))
-    tfidf = pickle.load(open("tfidf_transformer.pkl","rb"))
-    model = pickle.load(open("emotion_model.pkl",    "rb"))
+    base = Path(__file__).parent
+    bow   = pickle.load(open(base / "bow_vectorizer.pkl",  "rb"))
+    tfidf = pickle.load(open(base / "tfidf_transformer.pkl","rb"))
+    model = pickle.load(open(base / "emotion_model.pkl",    "rb"))
     return bow, tfidf, model
 
 bow_vec, tfidf_tr, clf = load_pipeline()

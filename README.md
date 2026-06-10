@@ -1,0 +1,1 @@
+This project is an Emotion Detection System built using Natural Language Processing (NLP) and Machine Learning. The model analyzes user-input text and predicts the underlying emotion expressed in the text.
